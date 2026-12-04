@@ -1,0 +1,225 @@
+// Page content for the K Rendering site. These words are what Google, Gemini and ChatGPT read,
+// so each page targets the searches people really make ("rendering Northampton", "render over pebbledash"...)
+// and answers the questions they ask in plain sentences.
+
+// Project photos are K Rendering's own jobs (from their Facebook page). w x h is the saved image size.
+export const IMG = {
+  "hero-before": { w: 652, h: 860, alt: "Red brick dormer bungalow in Northampton before rendering" },
+  "hero-after": { w: 652, h: 860, alt: "The same dormer bungalow finished in smooth white render by K Rendering" },
+  "brick-before": { w: 652, h: 1153, alt: "Brick-fronted dormer bungalow before rendering" },
+  "beads-masked": { w: 1000, h: 747, alt: "Render beads fixed and windows masked, ready for the base coat" },
+  "white-after": { w: 652, h: 863, alt: "Dormer bungalow finished in white render" },
+  "primer-scaffold": { w: 652, h: 485, alt: "Detached house under scaffold with the primer coat applied" },
+  "cream-scaffold": { w: 652, h: 485, alt: "Base coat going on a detached house under scaffold" },
+  "scaffold-to-white": { w: 1000, h: 998, alt: "Detached house during rendering and finished in white render" },
+  "white-detached": { w: 1000, h: 975, alt: "Detached house in smooth white render with anthracite windows" },
+  "bungalow-driveway": { w: 1000, h: 882, alt: "Bungalow re-rendered in off-white with a new driveway" },
+  "dormers-white": { w: 1000, h: 517, alt: "White render on a house with three dormers" },
+  "extension-block": { w: 652, h: 870, alt: "New extension blockwork ready to be rendered" },
+  "doorway-primed": { w: 652, h: 1158, alt: "Bricked-up doorway primed so the new render matches the existing wall" },
+  "deck-before": { w: 645, h: 620, alt: "Garden lawn marked out for a new deck" },
+  "deck-frame": { w: 645, h: 369, alt: "Level timber frame for a new deck" },
+  "deck-finished": { w: 1000, h: 494, alt: "Finished composite deck against a sage fence" },
+};
+
+// Projects told stage by stage on the home page.
+export const PROJECTS = [
+  {
+    id: "dormer", tag: "render", title: "Brick dormer bungalow to white render",
+    blurb: "Beads fixed, windows masked, then base coat and a smooth white finish over the old red brick.",
+    stages: [["Before", "brick-before"], ["Prep", "beads-masked"], ["Finished", "white-after"]],
+  },
+  {
+    id: "detached", tag: "render", title: "Detached house, full re-render",
+    blurb: "Scaffold up, primer, base coat, then the white top coat across every elevation.",
+    stages: [["Primer", "primer-scaffold"], ["Base coat", "cream-scaffold"], ["Finished", "scaffold-to-white"]],
+  },
+  {
+    id: "extension", tag: "repairs", title: "New extension and bricked-up doorway",
+    blurb: "Fresh blockwork and an old doorway blended into the existing render so the house reads as one.",
+    stages: [["Blockwork", "extension-block"], ["Primed to match", "doorway-primed"]],
+  },
+  {
+    id: "deck", tag: "outdoor", title: "Garden deck from scratch",
+    blurb: "Lawn marked out, a level treated frame, then composite boards with a step down.",
+    stages: [["Before", "deck-before"], ["Frame", "deck-frame"], ["Finished", "deck-finished"]],
+  },
+];
+
+export const FINISHED = ["white-detached", "bungalow-driveway", "dormers-white"];
+
+export const HOME_FAQ = [
+  { q: "How much does it cost to render a house in Northampton?", a: "Most renders are priced per square metre of wall, so the size of the house, how many walls you're doing and the finish make the biggest difference. Use the instant estimate on this page for a guide range for your home, then book a free survey and we'll give you a fixed written quote. Scaffolding, any repairs and removing old pebbledash are confirmed at the survey." },
+  { q: "Which render is best for my house?", a: "Silicone render is the most popular choice: it's through-coloured, water-repellent and stays clean for longer. Monocouche is a one-coat coloured render that never needs painting. Traditional sand and cement is the budget option and is finished with masonry paint. If your walls are solid brick, external wall insulation with a render finish makes the house warmer too. We'll show you samples at the survey." },
+  { q: "Can you render over pebbledash?", a: "Often, yes. If the pebbledash is sound and well bonded we can prepare it and render over it. If it's cracked, hollow or coming away, it's taken off first so the new render has something solid to bond to. We check this at the survey and include it in the quote." },
+  { q: "How long does rendering a house take?", a: "A typical semi-detached house takes around one to two weeks from scaffold up to scaffold down, depending on the weather, the number of walls and the prep needed. We'll give you a start date and keep you updated if the weather moves anything." },
+  { q: "Can you render in winter?", a: "Render needs dry weather and temperatures above about 5°C while it sets, so most work is done from spring to autumn. Winter is the best time to get surveyed and booked in, which is why our Christmas offer lets you lock in this year's price for work any time in 2027." },
+  { q: "Do I need planning permission to render my house?", a: "In most cases, no. Rendering a house in England is usually allowed without planning permission, but it can be different for listed buildings, conservation areas and flats. If you're re-rendering a large part of the walls, Building Regulations may also ask for the insulation to be improved. We'll flag anything that applies to your home at the survey." },
+  { q: "Will render fix damp?", a: "Good render keeps rain out of the walls, which helps with penetrating damp. It won't cure rising damp or a leaking gutter, so we look for the cause at the survey and tell you honestly if something needs sorting first." },
+  { q: "Which areas do you cover?", a: "We're based in Northampton and work across the town and nearby villages, including Duston, Kingsthorpe, Moulton, Wootton, Hunsbury, Abington, Weston Favell, Great Billing and Grange Park. If you're further out, ask anyway." },
+];
+
+// Keyword landing pages. Each answers one search people make, with its own copy, photos and FAQs.
+export const PAGES = [
+  {
+    slug: "rendering-northampton",
+    services: ["silicone-render", "monocouche-render", "sand-cement-render"],
+    priceSlug: "silicone-render",
+    serviceName: "House rendering",
+    title: "House Rendering in Northampton | K Rendering",
+    desc: "House rendering in Northampton by K Rendering: silicone, monocouche and sand and cement render for homes and extensions. 10+ years' experience. Free survey and fixed quote.",
+    h1: "House rendering in Northampton",
+    lede: "Smooth, durable render that transforms tired brick and pebbledash. K Rendering has been rendering homes across Northampton for over ten years, from single walls and extensions to full houses.",
+    cta: "Book a free survey",
+    images: ["white-detached", "hero-after", "dormers-white"],
+    sections: [
+      ["What we render", "<ul><li>Full houses: terraced, semi-detached, detached and bungalows</li><li>Single walls, gable ends and chimneys</li><li>New extensions, so they match the rest of the house</li><li>Old pebbledash and failing render, removed or overcoated</li><li>Garden walls and outbuildings</li></ul>"],
+      ["How a render job runs", "<p>We start with a free survey: we measure the walls, check what they're made of and talk you through finishes and colours. You get a fixed written quote that you can accept online. On the job, the scaffold goes up, windows and doors are masked, beads are fixed to corners and edges, and the walls are primed. A base coat goes on with mesh where it's needed, then the top coat in your chosen finish. We clean up, take the scaffold down and walk round it with you.</p>"],
+      ["Choosing a finish", "<p><b>Silicone render</b> is through-coloured, water-repellent and self-cleaning, so it stays bright for longer. <b>Monocouche</b> is a one-coat coloured render with a scraped texture and never needs painting. <b>Sand and cement</b> is the traditional option, finished with masonry paint in any colour. Not sure? We bring samples to the survey.</p>"],
+      ["Why people render", "<ul><li>A clean, modern look that adds kerb appeal</li><li>Protection from rain for porous brick</li><li>Hides patched, mismatched or stained brickwork</li><li>Can be combined with external wall insulation for a warmer home</li></ul>"],
+    ],
+    faq: [
+      { q: "How much is house rendering in Northampton?", a: "Render is usually priced per square metre. The guide price on this page and the instant estimate on the home page give you a range; the fixed price comes after a free survey, once we've seen the walls and access." },
+      { q: "How long does render last?", a: "A well-applied modern render can last for decades. Silicone and monocouche finishes keep their colour without painting; sand and cement render needs repainting every several years." },
+      { q: "Do you render new extensions?", a: "Yes. We render new blockwork and blend it into the existing house so it looks like it was always there." },
+      { q: "Do I need to be home while you work?", a: "No. Once the scaffold is up we just need access to the outside of the house, water and somewhere to park. We'll keep you updated as the job goes." },
+    ],
+  },
+  {
+    slug: "silicone-render-northampton",
+    services: ["silicone-render"],
+    priceSlug: "silicone-render",
+    serviceName: "Silicone render",
+    title: "Silicone Render in Northampton | K Rendering",
+    desc: "Silicone render in Northampton by K Rendering. Through-coloured, water-repellent, self-cleaning render in any colour. Free survey, fixed quote, 10+ years' experience.",
+    h1: "Silicone render in Northampton",
+    lede: "The low-maintenance finish most people choose. Silicone render is coloured all the way through, sheds rain and stays clean far longer than painted render.",
+    cta: "Get a silicone render quote",
+    images: ["white-detached", "white-after", "bungalow-driveway"],
+    sections: [
+      ["What makes silicone render different", "<p>Silicone render is a thin-coat finish applied over a meshed base coat. The silicone resin makes it water-repellent, so rain beads off and takes dirt with it, and it's breathable, so moisture in the wall can still escape. The colour runs right through, so there's no painting.</p>"],
+      ["Colours and textures", "<p>Silicone render comes in hundreds of colours, from bright whites and soft greys to deeper tones, and in different grain sizes for a finer or more textured look. We bring samples to your survey so you can see them against your windows and roof.</p>"],
+      ["Over brick, block or pebbledash", "<p>It can go onto brick, new blockwork, sound existing render and, with the right preparation, pebbledash. It's also the usual finish on external wall insulation.</p>"],
+      ["Looking after it", "<ul><li>No painting needed</li><li>A gentle low-pressure wash every few years keeps it bright</li><li>Keep gutters clear so water doesn't run down the walls</li></ul>"],
+    ],
+    faq: [
+      { q: "How much does silicone render cost per m2?", a: "See the guide price on this page, which K Rendering keeps up to date. The total depends on wall area, prep and access, and we confirm it in a fixed quote after a free survey." },
+      { q: "Is silicone render better than monocouche?", a: "Both are through-coloured. Silicone is more water-repellent and self-cleaning and comes in more colours; monocouche is a thicker one-coat render with a scraped texture and often costs a little less." },
+      { q: "Does silicone render crack?", a: "It's flexible, and applied over a meshed base coat with proper beads at corners and openings it resists cracking well. Most cracks in render come from poor prep or movement in the wall, which we check for at the survey." },
+      { q: "Can silicone render be applied in cold weather?", a: "It needs dry weather above about 5°C to cure properly, so we plan work for the right conditions and keep you updated." },
+    ],
+  },
+  {
+    slug: "rendering-over-pebbledash-northampton",
+    services: ["silicone-render", "monocouche-render", "sand-cement-render"],
+    priceSlug: "silicone-render",
+    serviceName: "Rendering over pebbledash",
+    title: "Render Over Pebbledash in Northampton | K Rendering",
+    desc: "Rendering over pebbledash in Northampton. K Rendering removes or overcoats old pebbledash and finishes it in smooth silicone or monocouche render. Free survey and quote.",
+    h1: "Rendering over pebbledash in Northampton",
+    lede: "Swap dated, grubby pebbledash for a smooth, modern finish. We check whether your pebbledash can be rendered over or needs taking off first, then give you a fixed price.",
+    cta: "Book a free pebbledash survey",
+    images: ["dormers-white", "bungalow-driveway", "white-detached"],
+    sections: [
+      ["Render over it, or take it off?", "<p>If the pebbledash is well bonded, we prepare it with a levelling base coat and mesh, then render over it. If it sounds hollow when tapped, is cracked or is coming away, it's removed back to the brick first, because new render is only as good as what it's stuck to. We test this at the survey and explain what we find.</p>"],
+      ["What it costs", "<p>Overcoating sound pebbledash costs about the same as rendering brick plus a levelling coat. Removing failing pebbledash adds labour and skip hire. The instant estimate on the home page lets you include removal, and the survey gives you a fixed figure.</p>"],
+      ["Finishes that suit ex-pebbledash homes", "<ul><li>Silicone render for a smooth, clean, low-maintenance look</li><li>Monocouche for a scraped texture that never needs painting</li><li>Sand and cement with masonry paint if you're on a tighter budget</li></ul>"],
+    ],
+    faq: [
+      { q: "Can you render over pebbledash without removing it?", a: "Yes, if it's sound. We tap-test the walls at the survey. Loose or hollow areas are cut out or the whole wall is stripped." },
+      { q: "Is it cheaper to paint pebbledash?", a: "Painting is cheaper up front and we do that too, but it needs redoing every several years and keeps the pebbledash texture. Render gives a smooth finish that lasts much longer." },
+      { q: "How messy is pebbledash removal?", a: "It's noisy and dusty for a few days. We sheet the ground, use a skip and clean up as we go." },
+    ],
+  },
+  {
+    slug: "external-wall-insulation-northampton",
+    services: ["ewi"],
+    priceSlug: "ewi",
+    serviceName: "External wall insulation",
+    title: "External Wall Insulation in Northampton | K Rendering",
+    desc: "External wall insulation (EWI) in Northampton by K Rendering. Insulation boards fixed outside and finished in render: warmer rooms, lower heating bills, a new look. Free survey.",
+    h1: "External wall insulation in Northampton",
+    lede: "A warmer house and a brand new finish in one job. Insulation boards go on the outside of your walls, then they're meshed and rendered, so you keep every inch of space inside.",
+    cta: "Get an insulation quote",
+    images: ["scaffold-to-white", "cream-scaffold", "white-detached"],
+    sections: [
+      ["Who it's for", "<p>External wall insulation suits homes with solid walls (no cavity), such as many older Northampton terraces and semis, and homes with non-traditional construction. It's also worth considering if you're re-rendering most of the house anyway, as Building Regulations may require the insulation to be improved.</p>"],
+      ["What's involved", "<ul><li>Scaffold, then pipes, sills and fittings prepared</li><li>Insulation boards bonded and mechanically fixed to the walls</li><li>A reinforced base coat with mesh</li><li>A render top coat, usually silicone, in your chosen colour</li><li>New sills and trims so it all finishes neatly</li></ul>"],
+      ["What you get", "<ul><li>Warmer rooms and fewer cold spots</li><li>Lower heating bills</li><li>Less condensation on inside walls</li><li>A fresh, modern exterior</li></ul>"],
+      ["Grants", "<p>Some households qualify for government-funded insulation schemes. Eligibility changes, so ask us at the survey and we'll point you in the right direction.</p>"],
+    ],
+    faq: [
+      { q: "How much does external wall insulation cost?", a: "It's priced per square metre and costs more than render alone because of the insulation boards and fixings. See the guide price on this page, then book a free survey for a fixed quote." },
+      { q: "Do I need external wall insulation or cavity wall insulation?", a: "If your walls have a cavity, cavity insulation is usually cheaper. External insulation is for solid walls, or when you want insulation and a new render finish together. We'll tell you which suits your house." },
+      { q: "Does external wall insulation cause damp?", a: "Not when it's designed and fitted properly with breathable materials and good detailing around windows and the base of the wall. We check for existing damp issues before starting." },
+      { q: "Do you also do loft insulation?", a: "Yes. Topping up loft insulation is one of the cheapest ways to cut heat loss, and we can do it alongside your wall insulation." },
+    ],
+  },
+  {
+    slug: "extension-rendering-northampton",
+    services: ["render-repairs", "sand-cement-render", "silicone-render"],
+    priceSlug: "render-repairs",
+    serviceName: "Extension rendering and render repairs",
+    title: "Extension Rendering & Render Repairs in Northampton | K Rendering",
+    desc: "Rendering new extensions and render repairs in Northampton. K Rendering matches new blockwork, bricked-up doors and patched walls to your existing render. Free quote.",
+    h1: "Extension rendering and render repairs in Northampton",
+    lede: "Had building work done? We render new extensions, filled-in doorways and repaired walls so they blend into the rest of your home and the outside looks as good as the inside.",
+    cta: "Send photos for a quote",
+    images: ["extension-block", "doorway-primed", "beads-masked"],
+    sections: [
+      ["Extensions and alterations", "<p>New blockwork, bricked-up doors and windows, and moved openings all leave walls that don't match. We prime, bead and render them so the texture and colour match the existing finish, or re-render the whole elevation if that gives a better result.</p>"],
+      ["Render repairs", "<ul><li>Cracked render cut out and made good</li><li>Blown or hollow patches replaced</li><li>Damaged corners and beads renewed</li><li>Stained or tired render cleaned and painted</li></ul>"],
+      ["Getting a quick price", "<p>For smaller jobs, send us a few photos with your quote request. We'll often be able to give you a price without a visit, or we'll pop round to measure up.</p>"],
+    ],
+    faq: [
+      { q: "Can you match new render to my existing render?", a: "Yes. We match the texture and, where the finish is painted or through-coloured, the colour as closely as possible. Sometimes re-rendering the whole wall gives the best result, and we'll say if that's the case." },
+      { q: "How long should new blockwork dry before rendering?", a: "New blockwork and mortar need time to dry out first. We'll check the walls and advise on timing when we survey." },
+      { q: "Do you do small render repairs?", a: "Yes. Send photos with your request and we'll quote for patch repairs as well as full walls." },
+    ],
+  },
+  {
+    slug: "exterior-painting-northampton",
+    services: ["exterior-painting"],
+    priceSlug: "exterior-painting",
+    serviceName: "Exterior painting",
+    title: "Exterior Painting in Northampton | Masonry Painting | K Rendering",
+    desc: "Exterior painting in Northampton by K Rendering: masonry paint for render, pebbledash and brick, with cleaning, repairs and prep. Free survey and fixed quote.",
+    h1: "Exterior painting in Northampton",
+    lede: "A fresh coat for render, pebbledash and masonry. We clean, repair and prepare the walls properly first, so the finish looks sharp and lasts.",
+    cta: "Get a painting quote",
+    images: ["bungalow-driveway", "dormers-white", "white-detached"],
+    sections: [
+      ["What we paint", "<ul><li>Painted sand and cement render</li><li>Pebbledash and roughcast</li><li>Brick and blockwork</li><li>Garden walls and outbuildings</li></ul>"],
+      ["Prep is the job", "<p>Most paint failures come from poor prep. We wash down the walls, treat green growth, rake out and fill cracks, repair blown render and prime where needed before two coats of quality masonry paint.</p>"],
+      ["Paint or render?", "<p>If your render is sound, painting refreshes it for a fraction of the price of re-rendering. If it's cracked or hollow in lots of places, or you want to be done with repainting, a through-coloured render may be better value. We'll give you an honest view.</p>"],
+    ],
+    faq: [
+      { q: "How much does exterior painting cost in Northampton?", a: "It's priced on wall area, condition and access. See the guide price on this page and book a free survey for a fixed quote." },
+      { q: "How often does masonry paint need redoing?", a: "Typically every several years, depending on the paint, the colour and how exposed the walls are." },
+      { q: "Can you paint pebbledash?", a: "Yes. It takes more paint and care to get into the texture, and we repair any loose areas first." },
+    ],
+  },
+  {
+    slug: "decking-fencing-patios-northampton",
+    services: ["decking", "fencing", "patios", "carpentry"],
+    priceSlug: "decking",
+    serviceName: "Decking, fencing and patios",
+    title: "Decking, Fencing & Patios in Northampton | K Rendering",
+    desc: "Decking, fencing, slabbing and patios in Northampton by K Rendering. Garden transformations and carpentry from the same reliable team. Free quote.",
+    h1: "Decking, fencing and patios in Northampton",
+    lede: "Most people know us for rendering, but the same team builds decks, fences and patios too. Garden transformations done properly, from the ground up.",
+    cta: "Get a garden quote",
+    images: ["deck-finished", "deck-frame", "deck-before"],
+    sections: [
+      ["Decking", "<p>Timber and composite decks built on a level, treated frame set on proper footings, with steps and edging finished neatly. Composite boards need very little upkeep and won't splinter.</p>"],
+      ["Fencing", "<ul><li>Panel and featheredge fencing</li><li>Concrete or timber posts and gravel boards</li><li>Replacing storm-damaged runs</li><li>Gates and garden boundaries</li></ul>"],
+      ["Slabbing and patios", "<p>Patios and paths laid on a compacted sub-base with the right falls so water drains away from the house, then pointed and finished.</p>"],
+      ["Carpentry", "<p>Fascias, garden structures, gates and general carpentry around the home.</p>"],
+    ],
+    faq: [
+      { q: "Do you do whole garden transformations?", a: "Yes. We can combine decking, fencing, patios and carpentry into one job and give you a single quote." },
+      { q: "Composite or timber decking?", a: "Timber costs less up front and looks natural. Composite costs more but needs little maintenance and lasts longer. We'll talk you through both." },
+      { q: "How do I get a garden quote?", a: "Send your request with a few photos of the space, then we'll arrange a free visit to measure up." },
+    ],
+  },
+];

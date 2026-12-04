@@ -1,0 +1,36 @@
+{
+  "_readme": "Single source of truth for the K Rendering website. Edit, then run: node tools/build.mjs",
+
+  "siteUrl": "https://krendering.aiengineered.co.uk",
+  "indexNowKey": "7c2e91d4a86b4f3e9d10b5a2c84e6f19",
+  "preview": true,
+
+  "supabaseUrl": "https://areugkrecpsgygndplfk.supabase.co",
+  "supabaseKey": "sb_publishable_FUYkz8NwJzMi-GhKAGAhOw_YgXC3xy2",
+
+  "biz": {
+    "name": "K Rendering",
+    "legalName": "K Rendering Services",
+    "town": "Northampton",
+    "county": "Northamptonshire",
+    "country": "GB",
+    "phone": "07984 322555",
+    "phoneIntl": "+447984322555",
+    "whatsapp": "447984322555",
+    "email": "k.rendering@outlook.com",
+    "facebook": "https://www.facebook.com/share/1GqzYmRhPX/",
+    "years": "10+",
+    "reviews": { "source": "Facebook", "percent": 100, "count": 5 },
+    "areas": ["Duston", "Kingsthorpe", "Moulton", "Wootton", "Hunsbury", "Abington", "Weston Favell", "Great Billing", "Grange Park", "Upton", "Spinney Hill", "Boughton"],
+    "geo": { "lat": 52.2405, "lng": -0.9027 }
+  },
+
+  "hoursNote": "Monday to Saturday. Surveys by appointment.",
+
+  "offer": {
+    "title": "Christmas offer",
+    "points": ["10% off your rendering project", "Today's quoted price held for any date in 2027", "No deposit until January"],
+    "endsAt": "2026-12-31T23:59:59Z",
+    "endsText": "Book before 31 December"
+  }
+}

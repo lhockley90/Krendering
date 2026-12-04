@@ -1,0 +1,3 @@
+# Preview: kept off search engines until launch (set "preview": false in site.config.json and rebuild)
+User-agent: *
+Disallow: /

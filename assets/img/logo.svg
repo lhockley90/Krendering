@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="K Rendering Services">
+<circle cx="200" cy="200" r="200" fill="#14181c"/>
+<circle cx="200" cy="200" r="186" fill="none" stroke="#2b3138" stroke-width="3"/>
+<path d="M62 168h276" stroke="#2f8cff" stroke-width="7" stroke-linecap="round"/>
+<path d="M168 168v-14c0-9 6-15 15-15h58c9 0 15 6 15 15v14z" fill="#2f8cff"/>
+<text x="200" y="225" text-anchor="middle" fill="#fff" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="2">K RENDERING</text>
+<path d="M66 262h62M272 262h62" stroke="#2f8cff" stroke-width="5" stroke-linecap="round"/>
+<text x="200" y="272" text-anchor="middle" fill="#e9eef2" font-family="'DM Sans', Arial, sans-serif" font-weight="500" font-size="27" letter-spacing="7">SERVICES</text>
+</svg>
