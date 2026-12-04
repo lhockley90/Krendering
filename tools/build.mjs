@@ -534,7 +534,7 @@ ${offerBand()}
   <section class="section tint">
     <div class="wrap">
       <div class="section-head"><h2>More from K Rendering</h2></div>
-      <ul class="more-links">${others.map((x) => `<li><a href="/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.lede.split(". ")[0])}.</span></a></li>`).join("")}</ul>
+      <ul class="more-links">${others.map((x) => `<li><a href="/${x.slug}/"><b>${esc(x.h1)}</b><span>${esc(x.lede.split(". ")[0].replace(/[.!?]$/, ""))}.</span></a></li>`).join("")}</ul>
     </div>
   </section>
 </main>
