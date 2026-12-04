@@ -122,7 +122,6 @@ const header = () => `
     <ul class="nav-links" id="navLinks">
       <li><a href="/#services">Services</a></li>
       <li><a href="/#projects">Projects</a></li>
-      <li><a href="/#estimate">Instant estimate</a></li>
       <li><a href="/#about">About</a></li>
       <li><a href="/#faq">FAQ</a></li>
       <li class="nav-phone"><a href="${TEL}" data-track="call">${esc(B.phone)}</a></li>
@@ -155,7 +154,6 @@ const footer = (extraScript = "") => `
       <h2>Customers</h2>
       <ul>
         <li><a href="/#quote">Book a free survey</a></li>
-        <li><a href="/#estimate">Instant estimate</a></li>
         <li><a href="/project/">Your project page</a></li>
         <li><a href="/#refer">Refer a neighbour</a></li>
         <li><a href="/privacy/">Privacy</a></li>
@@ -203,7 +201,6 @@ const offerBand = () => `
 const booker = () => `
 <div class="booker" id="booker">
   <ol class="progress" id="progress"><li class="current"><span>The job</span></li><li><span>The property</span></li><li><span>Survey</span></li><li><span>Your details</span></li></ol>
-  <div class="est-chip" id="estChip" hidden></div>
   <form id="bookForm" novalidate>
     <div class="step" data-step="1">
       <h3>What needs doing?</h3>
@@ -276,30 +273,6 @@ const booker = () => `
   </div>
 </div>`;
 
-/* ---------------- instant estimate ---------------- */
-const estimator = () => `
-<form class="estimator" id="estimator" novalidate>
-  <div class="est-inputs">
-    <fieldset class="fieldset"><legend>Property</legend>
-      <div class="seg">${[["terraced", "Terraced"], ["semi", "Semi"], ["detached", "Detached"], ["bungalow", "Bungalow"], ["extension", "Extension"]].map(([v, l], i) => `<label class="opt"><input type="radio" name="e_type" value="${v}"${i === 1 ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="fieldset" id="eSizeSet"><legend>Size</legend>
-      <div class="seg">${[["0.8", "Smaller"], ["1", "Typical"], ["1.3", "Larger"]].map(([v, l], i) => `<label class="opt"><input type="radio" name="e_size" value="${v}"${i === 1 ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="fieldset" id="eWallSet"><legend>Walls to render</legend>
-      <div class="seg">${[["front", "Front"], ["back", "Back"], ["sides", "Sides"]].map(([v, l]) => `<label class="opt"><input type="checkbox" name="e_walls" value="${v}" checked><span>${l}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="fieldset"><legend>Walls now</legend>
-      <div class="seg">${[["brick", "Brick or block"], ["painted", "Sound render"], ["pebbledash", "Pebbledash"], ["old-render", "Failing render"]].map(([v, l], i) => `<label class="opt"><input type="radio" name="e_surface" value="${v}"${i === 0 ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="fieldset"><legend>Finish</legend><div class="seg" id="eFinish"><span class="muted small">Loading finishes…</span></div></fieldset>
-  </div>
-  <output class="est-out" id="estOut" for="estimator" aria-live="polite">
-    <span class="est-label">Guide range</span>
-    <span class="est-range" id="estRange">£–</span>
-    <span class="est-offer" id="estOffer" hidden></span>
-    <dl class="est-meta"><div><dt>Wall area</dt><dd id="estArea">–</dd></div><div><dt>Finish</dt><dd id="estFinish">–</dd></div></dl>
-    <p class="small" id="estNote">Labour and materials for a typical job. Scaffolding, repairs and access are confirmed at your free survey, then you get a fixed written price.</p>
-    <a class="btn btn-bright btn-block" href="#quote" id="estUse">Book a free survey with this estimate</a>
-  </output>
-</form>`;
-
 /* ---------------- home page ---------------- */
 function home() {
   const graph = [
@@ -310,7 +283,7 @@ function home() {
   const stageBtns = (p) => p.stages.map(([l, f], i) => `<button type="button" data-stage="${f}" aria-pressed="${i === p.stages.length - 1}">${esc(l)}</button>`).join("");
   return `${head({
     title: "House Rendering in Northampton | K Rendering | Free Survey",
-    desc: `K Rendering: house rendering in Northampton with ${B.years} years' experience. Silicone and monocouche render, rendering over pebbledash, external wall insulation and exterior painting. Instant estimate and free survey.`,
+    desc: `K Rendering: house rendering in Northampton with ${B.years} years' experience. Silicone and monocouche render, rendering over pebbledash, external wall insulation and exterior painting. Free survey and fixed written quote.`,
     path: "/", graph,
   })}
 ${header()}
@@ -323,7 +296,7 @@ ${header()}
         <p class="lede">K Rendering turns tired brick and pebbledash into a clean, modern finish that protects your home for years. ${esc(B.years)} years of rendering, external wall insulation and exterior work across ${esc(B.town)}.</p>
         <div class="hero-actions">
           <a class="btn btn-lg" href="#quote">Book a free survey</a>
-          <a class="btn btn-lg btn-ghost" href="#estimate">Get an instant estimate</a>
+          <a class="btn btn-lg btn-ghost" href="#projects">See our work</a>
         </div>
         <ul class="proof">
           <li><b>${esc(B.years)} years</b><span>rendering in ${esc(B.town)}</span></li>
@@ -391,14 +364,6 @@ ${offerBand()}
       </div>
       <div class="finished">${FINISHED.map((f) => `<figure>${pic(f)}<figcaption>${esc(IMG[f].alt)}</figcaption></figure>`).join("")}</div>
       <p class="more-work">More work goes up on our <a class="link" href="${B.facebook}" target="_blank" rel="noopener" data-track="facebook">Facebook page</a>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="estimate">
-    <div class="wrap">
-      <div class="section-head"><h2>Instant rendering estimate</h2>
-        <p class="lede">Answer five quick questions for a guide range for your home. It takes about 20 seconds and you don't need to give your details.</p></div>
-      ${estimator()}
     </div>
   </section>
 
@@ -506,7 +471,7 @@ ${header()}
         <p class="lede">${esc(p.lede)}</p>
         <div class="hero-actions">
           <a class="btn btn-lg" href="/?service=${p.services.join(",")}#quote">${esc(p.cta)}</a>
-          <a class="btn btn-lg btn-ghost" href="/#estimate">Instant estimate</a>
+          <a class="btn btn-lg btn-ghost" href="${TEL}" data-track="call">Call ${esc(B.phone)}</a>
         </div>
       </div>
       <div class="strip">${p.images.map((f, i) => pic(f, { lazy: i > 0, high: i === 0 })).join("")}</div>
@@ -625,7 +590,6 @@ write("llms.txt", `# K Rendering, Northampton
 ${PAGES.map((p) => `- ${p.h1}: ${p.lede} ${SITE}/${p.slug}/`).join("\n")}
 
 ## Getting a price
-- Instant online estimate: ${SITE}/#estimate
 - Book a free survey online with live availability: ${SITE}/#quote
 - Call ${B.phone} or WhatsApp https://wa.me/${B.whatsapp}
 ${offerLive ? `- ${C.offer.title}: ${C.offer.points.join("; ")}. ${C.offer.endsText}.\n` : ""}

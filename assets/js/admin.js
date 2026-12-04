@@ -637,7 +637,7 @@
     const n = S.enquiries.filter((r) => !r.seen_at).length;
     $("#v-inbox").innerHTML = `
       <div class="view-head"><h1>Enquiries</h1>${n ? `<button class="btn btn-sm btn-ghost" type="button" id="iAll">Mark all as seen</button>` : ""}</div>
-      <div class="filters-row">${[["new", `New (${n})`], ["quote", "Quote requests"], ["survey", "Surveys booked online"], ["estimate", "Estimates"], ["callback", "Call-backs"], ["list", "Offer list"], ["all", "Everything"]].map(([k, l]) => `<button class="chip-btn" type="button" data-f="${k}" aria-pressed="${k === f}">${l}</button>`).join("")}</div>
+      <div class="filters-row">${[["new", `New (${n})`], ["quote", "Quote requests"], ["survey", "Surveys booked online"], ["callback", "Call-backs"], ["list", "Offer list"], ["all", "Everything"]].map(([k, l]) => `<button class="chip-btn" type="button" data-f="${k}" aria-pressed="${k === f}">${l}</button>`).join("")}</div>
       <div class="list">${rows.length ? rows.slice(0, 150).map(reqCard).join("") : `<div class="empty">${f === "new" ? "All caught up. New quote requests and survey bookings from the website land here." : "Nothing here yet."}</div>`}</div>`;
     const root = $("#v-inbox"); wire(root);
     $$("[data-f]", root).forEach((b) => b.addEventListener("click", () => { S.inboxFilter = b.dataset.f; renderInbox(); }));
@@ -912,10 +912,9 @@
           </div>
           <button class="btn btn-sm" type="button" id="rSave">Save rules</button></div>
 
-        <div class="card"><h2>Instant estimate</h2>
+        <div class="card"><h2>Prices and quotes</h2>
           <label class="switch"><input type="checkbox" id="eShow" ${st.show_prices ? "checked" : ""}>Show guide prices on the website</label>
-          <p class="small muted">The estimate uses the rates per m² below. Removing failing render or pebbledash adds this per m²:</p>
-          <div class="grid-2">${numField("eStripLo", "Strip old render: from (£/m²)", pounds(st.strip_low_pence))}${numField("eStripHi", "Strip old render: up to (£/m²)", pounds(st.strip_high_pence))}</div>
+          <p class="small muted">Guide prices are the "from" rates set under Services below.</p>
           ${numField("eValid", "Quotes are valid for (days)", st.quote_valid_days)}
           <button class="btn btn-sm" type="button" id="eSave">Save</button></div>
 
@@ -952,7 +951,7 @@
           <button class="btn btn-sm" type="button" id="mSave">Save</button></div>
 
         <div class="card" style="grid-column:1/-1"><h2>Services and guide prices</h2>
-          <p class="small muted">Changes show on the website straight away. Rates are per m² for labour and materials. Tick "In estimate" to offer a finish in the instant estimate. Leave the rates blank for anything priced only after a survey.</p>
+          <p class="small muted">Changes show on the website straight away. Rates are per m² for labour and materials. Leave the rates blank for anything priced only after a survey.</p>
           <div id="svcEdit">${S.services.map(svcRow).join("")}</div>
           <button class="btn btn-sm btn-ghost" type="button" id="svcAdd">Add a service</button></div>
 
@@ -984,7 +983,7 @@
     const num = (id) => +$("#" + id, root).value;
     const saveSettings = async (body, msg) => { try { await db.update("kr_settings", "id=eq.1", body); await load(); toast(msg); } catch (x) { toast(x.message); } };
     $("#rSave", root).addEventListener("click", () => saveSettings({ booking_open: $("#sOpen", root).checked, survey_mins: num("sMins"), slot_step_mins: num("sStep"), buffer_mins: num("sBuffer"), min_notice_hours: num("sNotice"), max_days_ahead: num("sAhead"), cancel_notice_hours: num("sCancel") }, "Booking rules saved"));
-    $("#eSave", root).addEventListener("click", () => saveSettings({ show_prices: $("#eShow", root).checked, strip_low_pence: pence($("#eStripLo", root).value) ?? 0, strip_high_pence: pence($("#eStripHi", root).value) ?? 0, quote_valid_days: num("eValid") }, "Estimate settings saved"));
+    $("#eSave", root).addEventListener("click", () => saveSettings({ show_prices: $("#eShow", root).checked, quote_valid_days: num("eValid") }, "Price settings saved"));
     $("#oSave", root).addEventListener("click", () => {
       const ends = $("#oEnds", root).value;
       saveSettings({ offer_on: $("#oOn", root).checked, offer_title: $("#oTitle", root).value.trim() || "Offer", offer_text: $("#oText", root).value.trim(), offer_percent: num("oPct"), offer_code: $("#oCode", root).value.trim() || "offer", ...(ends ? { offer_ends_at: londonISO(ends.slice(0, 10), ends.slice(11, 16)) } : {}) }, "Offer saved");
@@ -1001,7 +1000,7 @@
       } catch (x) { toast(x.message); }
     });
     $$(".svc-edit", root).forEach(wireSvc);
-    $("#svcAdd", root).addEventListener("click", () => { $("#svcEdit", root).insertAdjacentHTML("beforeend", svcRow({ slug: "", name: "", category: "render", unit: "m2", rate_low_pence: null, rate_high_pence: null, estimator: false, active: true, sort: (S.services.at(-1)?.sort || 0) + 10 })); wireSvc($(".svc-edit:last-child", root)); });
+    $("#svcAdd", root).addEventListener("click", () => { $("#svcEdit", root).insertAdjacentHTML("beforeend", svcRow({ slug: "", name: "", category: "render", unit: "m2", rate_low_pence: null, rate_high_pence: null, active: true, sort: (S.services.at(-1)?.sort || 0) + 10 })); wireSvc($(".svc-edit:last-child", root)); });
     $("#adForm", root).addEventListener("submit", async (ev) => { ev.preventDefault(); const em = $("#adEmail", root).value.trim().toLowerCase(); if (!em) return; try { await db.insert("kr_admins", { email: em, role: "owner" }); await load(); toast("Added. Create their login in Supabase if they don't have one."); } catch (x) { toast(x.message); } });
     $$("[data-rmadmin]", root).forEach((b) => b.addEventListener("click", async () => { if (!confirm(`Remove ${b.dataset.rmadmin}?`)) return; await db.remove("kr_admins", `email=eq.${encodeURIComponent(b.dataset.rmadmin)}`); await load(); toast("Removed"); }));
     $("#pwForm", root).addEventListener("submit", async (ev) => {
@@ -1029,7 +1028,7 @@
       <input data-k="hi" type="number" step="1" min="0" value="${pounds(s.rate_high_pence)}" placeholder="To £" aria-label="Rate to, pounds">
       <select data-k="unit" aria-label="Priced per"><option value="m2" ${s.unit === "m2" ? "selected" : ""}>per m²</option><option value="job" ${s.unit === "job" ? "selected" : ""}>per job</option></select></div>
     <input data-k="blurb" value="${esc(s.blurb || "")}" placeholder="One line for the website" maxlength="200" aria-label="Description">
-    <div class="checks"><label><input type="checkbox" data-k="estimator" ${s.estimator ? "checked" : ""}>In estimate</label><label><input type="checkbox" data-k="active" ${s.active ? "checked" : ""}>Show on website</label>
+    <div class="checks"><label><input type="checkbox" data-k="active" ${s.active ? "checked" : ""}>Show on website</label>
       <button class="btn btn-sm btn-ghost" type="button" data-savesvc>Save</button></div></div>`;
   function wireSvc(el) {
     $("[data-savesvc]", el).addEventListener("click", async () => {
@@ -1037,7 +1036,7 @@
       const name = v("name").value.trim(); if (name.length < 2) return toast("Add a service name");
       const lo = pence(v("lo").value), hi = pence(v("hi").value);
       if (lo != null && hi != null && hi < lo) return toast("The 'to' price needs to be at least the 'from' price");
-      const body = { name, category: v("category").value, unit: v("unit").value, rate_low_pence: lo, rate_high_pence: hi ?? lo, blurb: v("blurb").value.trim() || null, estimator: v("estimator").checked && v("unit").value === "m2" && lo != null, active: v("active").checked };
+      const body = { name, category: v("category").value, unit: v("unit").value, rate_low_pence: lo, rate_high_pence: hi ?? lo, blurb: v("blurb").value.trim() || null, active: v("active").checked };
       try {
         if (el.dataset.slug) await db.update("kr_services", `slug=eq.${el.dataset.slug}`, body);
         else { const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); await db.insert("kr_services", { ...body, slug, sort: +el.dataset.sort }); el.dataset.slug = slug; }
@@ -1068,7 +1067,7 @@
         E(2, { kind: "quote", services: ["silicone-render"], property_type: "semi", surface: "pebbledash", area_m2: 84, est_low_pence: 462000, est_high_pence: 899000, timeframe: "1-3-months", message: "Pebbledash is coming away at the back. Would love a smooth white finish.", offer: "christmas-2026", referrer: "https://chatgpt.com/" }),
         E(3, { kind: "survey", services: ["ewi"], property_type: "detached", surface: "brick", timeframe: "3-6-months", stage: "survey", offer: "christmas-2026" }),
         E(1, { kind: "quote", services: ["monocouche-render"], property_type: "bungalow", surface: "brick", stage: "quoted", quote_pence: 545000, quote_note: "Scaffold, beads and mesh, monocouche in light grey to all elevations. Waste removed.", quote_sent_at: new Date(Date.now() - 9 * 864e5).toISOString(), quote_valid_until: addDays(today, 21), seen_at: new Date().toISOString() }),
-        E(5, { kind: "estimate", services: ["sand-cement-render", "exterior-painting"], property_type: "terraced", surface: "painted", area_m2: 46, est_low_pence: 161000, est_high_pence: 253000, stage: "won", quote_pence: 238000, quote_sent_at: new Date(Date.now() - 12 * 864e5).toISOString(), accepted_at: new Date(Date.now() - 2 * 864e5).toISOString(), accepted_online: true, seen_at: new Date().toISOString() }),
+        E(5, { kind: "quote", services: ["sand-cement-render", "exterior-painting"], property_type: "terraced", surface: "painted", stage: "won", quote_pence: 238000, quote_sent_at: new Date(Date.now() - 12 * 864e5).toISOString(), accepted_at: new Date(Date.now() - 2 * 864e5).toISOString(), accepted_online: true, seen_at: new Date().toISOString() }),
         E(0, { kind: "quote", services: ["silicone-render"], property_type: "semi", surface: "brick", stage: "scheduled", quote_pence: 690000, quote_sent_at: new Date(Date.now() - 20 * 864e5).toISOString(), accepted_at: new Date(Date.now() - 15 * 864e5).toISOString(), start_date: addDays(today, 1), end_date: addDays(today, 8), seen_at: new Date().toISOString() }),
         E(4, { kind: "quote", services: ["decking", "fencing"], property_type: "semi", stage: "completed", quote_pence: 420000, job_value_pence: 420000, quote_sent_at: new Date(Date.now() - 40 * 864e5).toISOString(), accepted_at: new Date(Date.now() - 35 * 864e5).toISOString(), start_date: addDays(today, -10), end_date: addDays(today, -7), completed_at: new Date(Date.now() - 7 * 864e5).toISOString(), seen_at: new Date().toISOString() }),
       ]);

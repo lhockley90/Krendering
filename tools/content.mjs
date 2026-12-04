@@ -49,7 +49,7 @@ export const PROJECTS = [
 export const FINISHED = ["white-detached", "bungalow-driveway", "dormers-white"];
 
 export const HOME_FAQ = [
-  { q: "How much does it cost to render a house in Northampton?", a: "Most renders are priced per square metre of wall, so the size of the house, how many walls you're doing and the finish make the biggest difference. Use the instant estimate on this page for a guide range for your home, then book a free survey and we'll give you a fixed written quote. Scaffolding, any repairs and removing old pebbledash are confirmed at the survey." },
+  { q: "How much does it cost to render a house in Northampton?", a: "Most renders are priced per square metre of wall, so the size of the house, how many walls you're doing and the finish make the biggest difference. The guide prices on this page give you a starting point per square metre. Book a free survey and we'll give you a fixed written quote. Scaffolding, any repairs and removing old pebbledash are confirmed at the survey." },
   { q: "Which render is best for my house?", a: "Silicone render is the most popular choice: it's through-coloured, water-repellent and stays clean for longer. Monocouche is a one-coat coloured render that never needs painting. Traditional sand and cement is the budget option and is finished with masonry paint. If your walls are solid brick, external wall insulation with a render finish makes the house warmer too. We'll show you samples at the survey." },
   { q: "Can you render over pebbledash?", a: "Often, yes. If the pebbledash is sound and well bonded we can prepare it and render over it. If it's cracked, hollow or coming away, it's taken off first so the new render has something solid to bond to. We check this at the survey and include it in the quote." },
   { q: "How long does rendering a house take?", a: "A typical semi-detached house takes around one to two weeks from scaffold up to scaffold down, depending on the weather, the number of walls and the prep needed. We'll give you a start date and keep you updated if the weather moves anything." },
@@ -79,7 +79,7 @@ export const PAGES = [
       ["Why people render", "<ul><li>A clean, modern look that adds kerb appeal</li><li>Protection from rain for porous brick</li><li>Hides patched, mismatched or stained brickwork</li><li>Can be combined with external wall insulation for a warmer home</li></ul>"],
     ],
     faq: [
-      { q: "How much is house rendering in Northampton?", a: "Render is usually priced per square metre. The guide price on this page and the instant estimate on the home page give you a range; the fixed price comes after a free survey, once we've seen the walls and access." },
+      { q: "How much is house rendering in Northampton?", a: "Render is usually priced per square metre. The guide price on this page gives you a range; the fixed price comes after a free survey, once we've seen the walls and access." },
       { q: "How long does render last?", a: "A well-applied modern render can last for decades. Silicone and monocouche finishes keep their colour without painting; sand and cement render needs repainting every several years." },
       { q: "Do you render new extensions?", a: "Yes. We render new blockwork and blend it into the existing house so it looks like it was always there." },
       { q: "Do I need to be home while you work?", a: "No. Once the scaffold is up we just need access to the outside of the house, water and somewhere to park. We'll keep you updated as the job goes." },
@@ -122,7 +122,7 @@ export const PAGES = [
     images: ["dormers-white", "bungalow-driveway", "white-detached"],
     sections: [
       ["Render over it, or take it off?", "<p>If the pebbledash is well bonded, we prepare it with a levelling base coat and mesh, then render over it. If it sounds hollow when tapped, is cracked or is coming away, it's removed back to the brick first, because new render is only as good as what it's stuck to. We test this at the survey and explain what we find.</p>"],
-      ["What it costs", "<p>Overcoating sound pebbledash costs about the same as rendering brick plus a levelling coat. Removing failing pebbledash adds labour and skip hire. The instant estimate on the home page lets you include removal, and the survey gives you a fixed figure.</p>"],
+      ["What it costs", "<p>Overcoating sound pebbledash costs about the same as rendering brick plus a levelling coat. Removing failing pebbledash adds labour and skip hire. The free survey confirms whether removal is needed and gives you a fixed figure.</p>"],
       ["Finishes that suit ex-pebbledash homes", "<ul><li>Silicone render for a smooth, clean, low-maintenance look</li><li>Monocouche for a scraped texture that never needs painting</li><li>Sand and cement with masonry paint if you're on a tighter budget</li></ul>"],
     ],
     faq: [

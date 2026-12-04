@@ -1,4 +1,4 @@
-/* K Rendering website: navigation, live prices and offer, project stages, instant estimate,
+/* K Rendering website: navigation, live prices and offer, project stages,
    quote and survey booking, offer list. No dependencies. */
 (() => {
   const C = window.KR;
@@ -87,7 +87,6 @@
     if (info.referral_reward) $$("[data-reward]").forEach((el) => (el.textContent = info.referral_reward));
     startClock();
     renderPrices();
-    estimate();
   });
   function startClock() {
     const clock = $("#offerClock");
@@ -105,7 +104,7 @@
 
   /* ---------- services and guide prices ---------- */
   let services = [];
-  const servicesReady = fetch(`${API}/rest/v1/kr_services?select=slug,name,category,blurb,unit,rate_low_pence,rate_high_pence,estimator&active=eq.true&order=sort`, { headers: H })
+  const servicesReady = fetch(`${API}/rest/v1/kr_services?select=slug,name,category,blurb,unit,rate_low_pence,rate_high_pence&active=eq.true&order=sort`, { headers: H })
     .then((r) => (r.ok ? r.json() : Promise.reject())).then((rows) => (services = rows)).catch(() => (services = []));
   const svc = (slug) => services.find((s) => s.slug === slug);
   const rateText = (s, short) => {
@@ -129,71 +128,10 @@
     }));
   });
 
-  /* ================= instant estimate ================= */
-  // Typical net wall areas in m2 (windows and doors taken off) for a typical-size home.
-  const AREA = {
-    terraced: { front: 22, back: 24, sides: 0 },
-    semi: { front: 24, back: 24, sides: 36 },
-    detached: { front: 34, back: 34, sides: 60 },
-    bungalow: { front: 20, back: 20, sides: 30 },
-    extension: { total: 25 },
-  };
-  const est = $("#estimator");
-  let lastEstimate = null;
-  function estimate() {
-    if (!est) return;
-    const f = new FormData(est);
-    const type = f.get("e_type") || "semi", size = +(f.get("e_size") || 1), surface = f.get("e_surface") || "brick";
-    $("#eWallSet").hidden = type === "extension";
-    const sides = $('input[name=e_walls][value=sides]', est).closest(".opt");
-    sides.hidden = type === "terraced";
-    const walls = f.getAll("e_walls").filter((w) => !(w === "sides" && type === "terraced"));
-    const a = AREA[type];
-    const area = Math.round((type === "extension" ? a.total : walls.reduce((s, w) => s + (a[w] || 0), 0)) * size);
-    const finish = svc(f.get("e_finish"));
-    $("#estArea").textContent = area ? `about ${area} m²` : "pick some walls";
-    $("#estFinish").textContent = finish ? finish.name : "–";
-    const painting = finish && finish.slug === "exterior-painting";
-    let addLo = 0, addHi = 0;
-    if (!painting && surface === "old-render") { addLo = info.strip_low; addHi = info.strip_high; }
-    if (!painting && surface === "pebbledash") { addLo = 0; addHi = info.strip_high; }
-    const offerEl = $("#estOffer");
-    if (!finish || !area || finish.rate_low_pence == null) {
-      $("#estRange").textContent = area ? "Priced at survey" : "£–"; offerEl.hidden = true; lastEstimate = finish && area ? { area, finish: finish.slug, type, surface, walls } : null; return;
-    }
-    const lo = Math.floor((area * (finish.rate_low_pence + addLo)) / 5000) * 5000;
-    const hi = Math.ceil((area * ((finish.rate_high_pence || finish.rate_low_pence) + addHi)) / 5000) * 5000;
-    lastEstimate = { area, finish: finish.slug, type, surface, walls, lo, hi };
-    if (!info.show_prices) {
-      $("#estRange").textContent = "Priced at survey";
-      $("#estNote").textContent = "We'll measure up and give you a fixed written price at a free survey.";
-      offerEl.hidden = true; return;
-    }
-    $("#estRange").textContent = `${money(lo)} to ${money(hi)}`;
-    const pct = info.offer_live ? info.offer_percent : 0;
-    if (pct && !painting) {
-      offerEl.hidden = false;
-      offerEl.textContent = `With the ${info.offer_title || "Christmas offer"}: ${money(Math.round(lo * (1 - pct / 100) / 5000) * 5000)} to ${money(Math.round(hi * (1 - pct / 100) / 5000) * 5000)}`;
-    } else offerEl.hidden = true;
-  }
-  if (est) {
-    servicesReady.then(() => {
-      const fins = services.filter((s) => s.estimator);
-      $("#eFinish").innerHTML = fins.length ? fins.map((s, i) => `<label class="opt"><input type="radio" name="e_finish" value="${s.slug}"${i === 0 ? " checked" : ""}><span>${esc(s.name)}</span></label>`).join("")
-        : `<span class="muted small">Finishes couldn't load. Call ${esc(phone)} for a price.</span>`;
-      estimate();
-    });
-    est.addEventListener("change", estimate);
-    let tracked = false;
-    est.addEventListener("change", () => { if (!tracked) { tracked = true; track("estimate"); } }, { once: false });
-    $("#estUse").addEventListener("click", (e) => { e.preventDefault(); if (useEstimate) useEstimate(lastEstimate); });
-  }
-
   /* ================= quote and survey booking ================= */
   const form = $("#bookForm");
-  let useEstimate = null;
   if (form) {
-    const st = { step: 1, mode: "book", slots: [], day: null, slot: null, from: null, photos: [], estimate: null, card: store.get("kr_project"), cardName: null };
+    const st = { step: 1, mode: "book", slots: [], day: null, slot: null, from: null, photos: [], card: store.get("kr_project"), cardName: null };
     const steps = $$(".step", form);
     const progress = $$("#progress li");
     const msg = (n, text) => { const m = $(".form-msg", steps[n - 1]); m.className = "form-msg" + (text ? " is-error" : ""); m.textContent = text || ""; };
@@ -229,24 +167,6 @@
     if (st.card) rpc("kr_project", { p_token: st.card }).then((c) => { if (!c) { store.set("kr_project", null); st.card = null; } else st.cardName = c.first_name; }).catch(() => {});
     const savedRef = store.get("kr_ref");
     if (savedRef) { $("#bRef").value = savedRef; $("#refBox").open = true; }
-
-    /* estimate handed over from the calculator */
-    const chip = $("#estChip");
-    useEstimate = (e) => {
-      $("#quote").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-      if (!e) return;
-      st.estimate = e;
-      servicesReady.then(() => {
-        $$("input[name=services]", form).forEach((i) => (i.checked = i.value === e.finish));
-        const pt = $(`input[name=property_type][value="${e.type}"]`, form); if (pt) pt.checked = true;
-        const sf = $(`input[name=surface][value="${e.surface}"]`, form); if (sf) sf.checked = true;
-        const name = svc(e.finish)?.name || "Render";
-        chip.hidden = false;
-        chip.innerHTML = `<span>Estimate attached: ${esc(name)}, about ${e.area} m²${e.lo != null && info.show_prices ? `, ${money(e.lo)} to ${money(e.hi)}` : ""}</span><button class="link" type="button" id="estDrop">Remove</button>`;
-        $("#estDrop").onclick = () => { st.estimate = null; chip.hidden = true; };
-        go(1);
-      });
-    };
 
     /* step 2: photos, resized on the phone with location data stripped */
     const photoBox = $("#photos"), photoInput = $("#photoInput");
@@ -375,22 +295,20 @@
       try {
         const photos = await uploadPhotos();
         btn.textContent = st.mode === "book" ? "Booking…" : "Sending…";
-        const a = attr(), E = st.estimate;
+        const a = attr();
         const body = {
           services: f.getAll("services"), property_type: f.get("property_type") || null, timeframe: f.get("timeframe") || null,
           surface: f.get("surface") || null, address: f.get("address") || null, postcode: f.get("postcode") || null,
           message: f.get("message") || null, photos,
           name: f.get("name"), phone: f.get("phone"), email: f.get("email") || null, referral: (f.get("referral") || "").trim() || null,
           card: known ? st.card : null, opt_in: !!f.get("opt_in"), company: f.get("company") || null,
-          elevations: E ? (E.type === "extension" ? ["extension"] : E.walls) : [],
-          area_m2: E ? String(E.area) : null, est_low: E && E.lo != null ? String(E.lo) : null, est_high: E && E.hi != null ? String(E.hi) : null,
           elapsed_ms: Math.round(performance.now() - loadedAt),
           utm_source: a.utm_source || null, utm_medium: a.utm_medium || null, utm_campaign: a.utm_campaign || null,
           referrer: a.referrer || null, landing: a.landing || null, device: device(),
         };
         const res = st.mode === "book"
           ? await rpc("kr_book", { p: { ...body, starts_at: st.slot } })
-          : await rpc("kr_capture", { p: { ...body, kind: E ? "estimate" : "quote" } });
+          : await rpc("kr_capture", { p: { ...body, kind: "quote" } });
         if (res.project) { store.set("kr_project", res.project); st.card = res.project; st.cardName = res.first_name; }
         store.set("kr_ref", null);
         showResult(res);
@@ -411,7 +329,7 @@
     }
 
     function showResult(res) {
-      form.hidden = true; $("#progress").hidden = true; chip.hidden = true;
+      form.hidden = true; $("#progress").hidden = true;
       const out = $("#bookResult"); out.hidden = false;
       const offer = res.offer ? `<span class="small">${esc(info.offer_title || "Christmas offer")} locked in.</span>` : "";
       if (st.mode === "book") {
@@ -429,7 +347,7 @@
       out.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
     $("#rAgain").addEventListener("click", () => {
-      form.reset(); st.slot = null; st.photos = []; st.estimate = null; renderPhotos(); setMode("book");
+      form.reset(); st.slot = null; st.photos = []; renderPhotos(); setMode("book");
       $("#bookResult").hidden = true; $("#progress").hidden = false; form.hidden = false; go(1);
     });
   }

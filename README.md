@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript with no build step on the server. Hosted on Verce
 
 | Path | What it is |
 | --- | --- |
-| `/` | Home: before and after hero, Christmas offer with countdown, live guide prices, projects stage by stage, instant estimate, quote and survey booking, refer a neighbour, offer list, about, FAQ |
+| `/` | Home: before and after hero, Christmas offer with countdown, live guide prices, projects stage by stage, quote and survey booking, refer a neighbour, offer list, about, FAQ |
 | `/rendering-northampton/` and 6 more | Keyword pages for Google, Gemini and ChatGPT: house rendering, silicone render, render over pebbledash, external wall insulation, extension rendering and repairs, exterior painting, decking/fencing/patios |
 | `/project/` | Each customer's private project page: progress tracker, survey (cancel), quote (accept online), job dates, their refer-a-neighbour code |
 | `/admin/` | **K Rendering HQ**, the dashboard (add it to the phone home screen) |
@@ -22,7 +22,7 @@ Plain HTML, CSS and JavaScript with no build step on the server. Hosted on Verce
 
 ## The system
 
-**Client capture.** Visitors get an instant estimate (property type, size, walls, current surface, finish), then
+**Client capture.** One booking form: visitors pick the services, property type, wall condition and timing, then
 book a free survey straight into the live diary, or ask for a call back. They can add up to six photos. The database
 works out free survey slots from the survey hours, existing surveys, a travel gap and blocked time off, and refuses
 double bookings outright. Every enquiry records where the visitor came from (Facebook, Google, ChatGPT and so on).
@@ -32,7 +32,7 @@ puts a "Call back" task at the top of the dashboard with a one-tap Call button. 
 alert on their phone (free, through the ntfy app) with a "Call now" button. Ticking "Called" logs it on the job.
 
 **CRM and pipeline.** New, contacted, survey booked, quoted, won, scheduled, on site, completed, lost. Each job holds
-the services, property details, photos, website estimate, quote (amount, what's included, valid until), job dates,
+the services, property details, photos, quote (amount, what's included, valid until), job dates,
 final value and a full history. Customers hold contact details, address, notes, tags, jobs and spend. CSV export.
 
 **Automatic messages.** Request received, survey confirmed, survey reminder the day before, moved, cancelled, quote
