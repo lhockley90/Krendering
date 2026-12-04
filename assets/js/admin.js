@@ -961,6 +961,13 @@
           ${S.admins.map((a) => `<div class="item-top"><span>${esc(a.email)} <span class="tag">${a.role}</span></span>${a.email === session.email ? `<span class="small muted">you</span>` : `<button class="link small" type="button" data-rmadmin="${esc(a.email)}">Remove</button>`}</div>`).join("")}
           <form id="adForm" style="display:flex;gap:8px"><input class="mini" id="adEmail" type="email" placeholder="email@example.com"><button class="btn btn-sm" type="submit">Add</button></form></div>
 
+        <div class="card"><h2>Your login</h2>
+          <p class="small muted">Signed in as ${esc(session.email || "")}. Set a new password here, for example after you've been given a temporary one.</p>
+          <form id="pwForm" class="fieldset" novalidate>
+            <div class="grid-2"><div class="field"><label class="label" for="pw1">New password</label><input class="mini" id="pw1" type="password" autocomplete="new-password" minlength="10"></div>
+            <div class="field"><label class="label" for="pw2">Type it again</label><input class="mini" id="pw2" type="password" autocomplete="new-password"></div></div>
+            <div class="actions"><button class="btn btn-sm" type="submit">Change password</button></div></form></div>
+
         <div class="card"><h2>Demo data</h2>
           <p class="small muted">Load pretend customers, surveys, quotes and jobs to show how everything works. They're marked "demo", never messaged, and removed in one tap.</p>
           <div class="actions"><button class="btn btn-sm btn-ghost" type="button" id="demoAdd">Load demo data</button><button class="btn btn-sm btn-ghost" type="button" id="demoDel">Remove demo data</button></div></div>
@@ -997,6 +1004,18 @@
     $("#svcAdd", root).addEventListener("click", () => { $("#svcEdit", root).insertAdjacentHTML("beforeend", svcRow({ slug: "", name: "", category: "render", unit: "m2", rate_low_pence: null, rate_high_pence: null, estimator: false, active: true, sort: (S.services.at(-1)?.sort || 0) + 10 })); wireSvc($(".svc-edit:last-child", root)); });
     $("#adForm", root).addEventListener("submit", async (ev) => { ev.preventDefault(); const em = $("#adEmail", root).value.trim().toLowerCase(); if (!em) return; try { await db.insert("kr_admins", { email: em, role: "owner" }); await load(); toast("Added. Create their login in Supabase if they don't have one."); } catch (x) { toast(x.message); } });
     $$("[data-rmadmin]", root).forEach((b) => b.addEventListener("click", async () => { if (!confirm(`Remove ${b.dataset.rmadmin}?`)) return; await db.remove("kr_admins", `email=eq.${encodeURIComponent(b.dataset.rmadmin)}`); await load(); toast("Removed"); }));
+    $("#pwForm", root).addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const p1 = $("#pw1", root).value, p2 = $("#pw2", root).value;
+      if (p1.length < 10) return toast("Use at least 10 characters");
+      if (p1 !== p2) return toast("The two passwords don't match");
+      try {
+        const r = await fetch(`${API}/auth/v1/user`, { method: "PUT", headers: { apikey: KEY, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ password: p1 }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.msg || d.message || d.error_description || "Couldn't change the password");
+        $("#pw1", root).value = ""; $("#pw2", root).value = ""; toast("Password changed");
+      } catch (x) { toast(x.message); }
+    });
     $("#demoAdd", root).addEventListener("click", loadDemo);
     $("#demoDel", root).addEventListener("click", async () => { if (!confirm("Remove all demo customers, jobs and messages?")) return; await db.remove("kr_clients", "is_sample=eq.true"); await load(); toast("Demo data removed"); });
   }
