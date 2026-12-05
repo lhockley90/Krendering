@@ -50,7 +50,7 @@ export const FINISHED = ["white-detached", "bungalow-driveway", "dormers-white"]
 
 export const HOME_FAQ = [
   { q: "How much does it cost to render a house in Northampton?", a: "Most renders are priced per square metre of wall, so the size of the house, how many walls you're doing and the finish make the biggest difference. The guide prices on this page give you a starting point per square metre. Book a free survey and we'll give you a fixed written quote. Scaffolding, any repairs and removing old pebbledash are confirmed at the survey." },
-  { q: "Which render is best for my house?", a: "Silicone render is the most popular choice: it's through-coloured, water-repellent and stays clean for longer. Monocouche is a one-coat coloured render that never needs painting. Traditional sand and cement is the budget option and is finished with masonry paint. If your walls are solid brick, external wall insulation with a render finish makes the house warmer too. We'll show you samples at the survey." },
+  { q: "Which render is best for my house?", a: "Silicone render is the most popular choice: it's through-coloured, water-repellent and stays clean for longer. Traditional sand and cement is the budget option and is finished with masonry paint. If your walls are solid brick, external wall insulation with a render finish makes the house warmer too. We'll show you samples at the survey." },
   { q: "Can you render over pebbledash?", a: "Often, yes. If the pebbledash is sound and well bonded we can prepare it and render over it. If it's cracked, hollow or coming away, it's taken off first so the new render has something solid to bond to. We check this at the survey and include it in the quote." },
   { q: "How long does rendering a house take?", a: "A typical semi-detached house takes around one to two weeks from scaffold up to scaffold down, depending on the weather, the number of walls and the prep needed. We'll give you a start date and keep you updated if the weather moves anything." },
   { q: "Can you render in winter?", a: "Render needs dry weather and temperatures above about 5°C while it sets, so most work is done from spring to autumn. Winter is the best time to get surveyed and booked in, which is why our Christmas offer lets you lock in this year's price for work any time in 2027." },
@@ -63,11 +63,11 @@ export const HOME_FAQ = [
 export const PAGES = [
   {
     slug: "rendering-northampton",
-    services: ["silicone-render", "monocouche-render", "sand-cement-render"],
+    services: ["silicone-render", "sand-cement-render"],
     priceSlug: "silicone-render",
     serviceName: "House rendering",
     title: "House Rendering in Northampton | K Rendering",
-    desc: "House rendering in Northampton by K Rendering: silicone, monocouche and sand and cement render for homes and extensions. 10+ years' experience. Free survey and fixed quote.",
+    desc: "House rendering in Northampton by K Rendering: silicone and sand and cement render for homes and extensions. 10+ years' experience. Free survey and fixed quote.",
     h1: "House rendering in Northampton",
     lede: "Smooth, durable render that transforms tired brick and pebbledash. K Rendering has been rendering homes across Northampton for over ten years, from single walls and extensions to full houses.",
     cta: "Book a free survey",
@@ -75,12 +75,12 @@ export const PAGES = [
     sections: [
       ["What we render", "<ul><li>Full houses: terraced, semi-detached, detached and bungalows</li><li>Single walls, gable ends and chimneys</li><li>New extensions, so they match the rest of the house</li><li>Old pebbledash and failing render, removed or overcoated</li><li>Garden walls and outbuildings</li></ul>"],
       ["How a render job runs", "<p>We start with a free survey: we measure the walls, check what they're made of and talk you through finishes and colours. You get a fixed written quote that you can accept online. On the job, the scaffold goes up, windows and doors are masked, beads are fixed to corners and edges, and the walls are primed. A base coat goes on with mesh where it's needed, then the top coat in your chosen finish. We clean up, take the scaffold down and walk round it with you.</p>"],
-      ["Choosing a finish", "<p><b>Silicone render</b> is through-coloured, water-repellent and self-cleaning, so it stays bright for longer. <b>Monocouche</b> is a one-coat coloured render with a scraped texture and never needs painting. <b>Sand and cement</b> is the traditional option, finished with masonry paint in any colour. Not sure? We bring samples to the survey.</p>"],
+      ["Choosing a finish", "<p><b>Silicone render</b> is through-coloured, water-repellent and self-cleaning, so it stays bright for longer. <b>Sand and cement</b> is the traditional option, finished with masonry paint in any colour. Not sure? We bring samples to the survey.</p>"],
       ["Why people render", "<ul><li>A clean, modern look that adds kerb appeal</li><li>Protection from rain for porous brick</li><li>Hides patched, mismatched or stained brickwork</li><li>Can be combined with external wall insulation for a warmer home</li></ul>"],
     ],
     faq: [
       { q: "How much is house rendering in Northampton?", a: "Render is usually priced per square metre. The guide price on this page gives you a range; the fixed price comes after a free survey, once we've seen the walls and access." },
-      { q: "How long does render last?", a: "A well-applied modern render can last for decades. Silicone and monocouche finishes keep their colour without painting; sand and cement render needs repainting every several years." },
+      { q: "How long does render last?", a: "A well-applied modern render can last for decades. Silicone render keeps its colour without painting; sand and cement render needs repainting every several years." },
       { q: "Do you render new extensions?", a: "Yes. We render new blockwork and blend it into the existing house so it looks like it was always there." },
       { q: "Do I need to be home while you work?", a: "No. Once the scaffold is up we just need access to the outside of the house, water and somewhere to park. We'll keep you updated as the job goes." },
     ],
@@ -104,18 +104,18 @@ export const PAGES = [
     ],
     faq: [
       { q: "How much does silicone render cost per m2?", a: "See the guide price on this page, which K Rendering keeps up to date. The total depends on wall area, prep and access, and we confirm it in a fixed quote after a free survey." },
-      { q: "Is silicone render better than monocouche?", a: "Both are through-coloured. Silicone is more water-repellent and self-cleaning and comes in more colours; monocouche is a thicker one-coat render with a scraped texture and often costs a little less." },
+      { q: "Is silicone render worth paying more for?", a: "It costs more than sand and cement render up front, but it never needs painting and stays clean for longer, so over the years it usually works out cheaper. We can price both at the survey so you can compare." },
       { q: "Does silicone render crack?", a: "It's flexible, and applied over a meshed base coat with proper beads at corners and openings it resists cracking well. Most cracks in render come from poor prep or movement in the wall, which we check for at the survey." },
       { q: "Can silicone render be applied in cold weather?", a: "It needs dry weather above about 5°C to cure properly, so we plan work for the right conditions and keep you updated." },
     ],
   },
   {
     slug: "rendering-over-pebbledash-northampton",
-    services: ["silicone-render", "monocouche-render", "sand-cement-render"],
+    services: ["silicone-render", "sand-cement-render"],
     priceSlug: "silicone-render",
     serviceName: "Rendering over pebbledash",
     title: "Render Over Pebbledash in Northampton | K Rendering",
-    desc: "Rendering over pebbledash in Northampton. K Rendering removes or overcoats old pebbledash and finishes it in smooth silicone or monocouche render. Free survey and quote.",
+    desc: "Rendering over pebbledash in Northampton. K Rendering removes or overcoats old pebbledash and finishes it in smooth silicone render. Free survey and quote.",
     h1: "Rendering over pebbledash in Northampton",
     lede: "Swap dated, grubby pebbledash for a smooth, modern finish. We check whether your pebbledash can be rendered over or needs taking off first, then give you a fixed price.",
     cta: "Book a free pebbledash survey",
@@ -123,7 +123,7 @@ export const PAGES = [
     sections: [
       ["Render over it, or take it off?", "<p>If the pebbledash is well bonded, we prepare it with a levelling base coat and mesh, then render over it. If it sounds hollow when tapped, is cracked or is coming away, it's removed back to the brick first, because new render is only as good as what it's stuck to. We test this at the survey and explain what we find.</p>"],
       ["What it costs", "<p>Overcoating sound pebbledash costs about the same as rendering brick plus a levelling coat. Removing failing pebbledash adds labour and skip hire. The free survey confirms whether removal is needed and gives you a fixed figure.</p>"],
-      ["Finishes that suit ex-pebbledash homes", "<ul><li>Silicone render for a smooth, clean, low-maintenance look</li><li>Monocouche for a scraped texture that never needs painting</li><li>Sand and cement with masonry paint if you're on a tighter budget</li></ul>"],
+      ["Finishes that suit ex-pebbledash homes", "<ul><li>Silicone render for a smooth, clean, low-maintenance look</li><li>Sand and cement with masonry paint if you're on a tighter budget</li></ul>"],
     ],
     faq: [
       { q: "Can you render over pebbledash without removing it?", a: "Yes, if it's sound. We tap-test the walls at the survey. Loose or hollow areas are cut out or the whole wall is stripped." },

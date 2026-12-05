@@ -43,7 +43,7 @@ const bizLd = {
   "@id": `${SITE}/#business`,
   name: B.name,
   alternateName: B.legalName,
-  description: `K Rendering is a rendering contractor in Northampton with ${B.years} years' experience: house rendering (silicone, monocouche and sand and cement), rendering over pebbledash, extension rendering and render repairs, external wall insulation, loft insulation, exterior painting, and decking, fencing, patios and carpentry.`,
+  description: `K Rendering is a rendering contractor in Northampton with ${B.years} years' experience: house rendering (silicone and sand and cement), rendering over pebbledash, extension rendering and render repairs, external wall insulation, loft insulation, exterior painting, and decking, fencing, patios and carpentry.`,
   url: `${SITE}/`,
   telephone: B.phoneIntl,
   email: B.email,
@@ -56,12 +56,12 @@ const bizLd = {
   priceRange: "££",
   currenciesAccepted: "GBP",
   paymentAccepted: "Bank transfer, Cash",
-  knowsAbout: ["House rendering", "Silicone render", "Monocouche render", "Sand and cement render", "Rendering over pebbledash", "Pebbledash removal", "Render repairs", "Extension rendering", "External wall insulation", "Loft insulation", "Masonry painting", "Exterior painting", "Decking", "Fencing", "Patios", "Carpentry"],
+  knowsAbout: ["House rendering", "Silicone render", "Sand and cement render", "Rendering over pebbledash", "Pebbledash removal", "Render repairs", "Extension rendering", "External wall insulation", "Loft insulation", "Masonry painting", "Exterior painting", "Decking", "Fencing", "Patios", "Carpentry"],
   slogan: "Rendering, insulation and outdoor work in Northampton",
   potentialAction: { "@type": "ReserveAction", target: `${SITE}/#quote`, name: "Book a free rendering survey" },
   hasOfferCatalog: {
     "@type": "OfferCatalog", name: "Rendering and home improvement services",
-    itemListElement: ["House rendering", "Silicone render", "Monocouche render", "Sand and cement render", "Rendering over pebbledash", "External wall insulation", "Loft insulation", "Render repairs", "Exterior painting", "Decking", "Fencing", "Slabbing and patios", "Carpentry"]
+    itemListElement: ["House rendering", "Silicone render", "Sand and cement render", "Rendering over pebbledash", "External wall insulation", "Loft insulation", "Render repairs", "Exterior painting", "Decking", "Fencing", "Slabbing and patios", "Carpentry"]
       .map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, areaServed: "Northampton" } })),
   },
   ...(offerLive ? { makesOffer: { "@type": "Offer", name: `${C.offer.title}: ${C.offer.points.join(", ")}`, validThrough: C.offer.endsAt, url: `${SITE}/#offer` } } : {}),
@@ -283,7 +283,7 @@ function home() {
   const stageBtns = (p) => p.stages.map(([l, f], i) => `<button type="button" data-stage="${f}" aria-pressed="${i === p.stages.length - 1}">${esc(l)}</button>`).join("");
   return `${head({
     title: "House Rendering in Northampton | K Rendering | Free Survey",
-    desc: `K Rendering: house rendering in Northampton with ${B.years} years' experience. Silicone and monocouche render, rendering over pebbledash, external wall insulation and exterior painting. Free survey and fixed written quote.`,
+    desc: `K Rendering: house rendering in Northampton with ${B.years} years' experience. Silicone render, rendering over pebbledash, external wall insulation and exterior painting. Free survey and fixed written quote.`,
     path: "/", graph,
   })}
 ${header()}
@@ -321,11 +321,10 @@ ${offerBand()}
       <div class="finish-table" role="table" aria-label="Render finishes compared">
         <div class="ft-row ft-head" role="row"><span role="columnheader">Finish</span><span role="columnheader">What it's like</span><span role="columnheader">Upkeep</span><span role="columnheader">Guide price</span></div>
         ${[["silicone-render", "Through-coloured, water-repellent, stays clean", "Occasional gentle wash", "/silicone-render-northampton/"],
-          ["monocouche-render", "One-coat coloured render, scraped texture", "No painting", "/rendering-northampton/"],
           ["sand-cement-render", "Traditional two-coat, painted any colour", "Repaint every several years", "/rendering-northampton/"],
           ["ewi", "Insulation boards plus a render finish", "As silicone render", "/external-wall-insulation-northampton/"],
           ["exterior-painting", "Masonry paint over sound render or brick", "Repaint every several years", "/exterior-painting-northampton/"]].map(([s, what, upkeep, href]) => `
-        <a class="ft-row" role="row" href="${href}"><span role="cell" class="ft-name" data-name="${s}">${esc({ "silicone-render": "Silicone render", "monocouche-render": "Monocouche render", "sand-cement-render": "Sand and cement render", ewi: "External wall insulation", "exterior-painting": "Exterior painting" }[s])}</span><span role="cell">${esc(what)}</span><span role="cell">${esc(upkeep)}</span><span role="cell" class="ft-price" data-rate="${s}">See survey</span></a>`).join("")}
+        <a class="ft-row" role="row" href="${href}"><span role="cell" class="ft-name" data-name="${s}">${esc({ "silicone-render": "Silicone render", "sand-cement-render": "Sand and cement render", ewi: "External wall insulation", "exterior-painting": "Exterior painting" }[s])}</span><span role="cell">${esc(what)}</span><span role="cell">${esc(upkeep)}</span><span role="cell" class="ft-price" data-rate="${s}">See survey</span></a>`).join("")}
       </div>
       <div class="also">
         <div>
@@ -584,7 +583,7 @@ write("robots.txt", C.preview
 
 write("llms.txt", `# K Rendering, Northampton
 
-> K Rendering (K Rendering Services) is a rendering contractor in ${B.town}, England, with ${B.years} years' experience. Services: house rendering in silicone, monocouche and sand and cement render; rendering over pebbledash and pebbledash removal; extension rendering and render repairs; external wall insulation and loft insulation; exterior masonry painting; decking, fencing, slabbing and patios, and carpentry. Free survey and fixed written quote. Phone ${B.phone}, email ${B.email}.
+> K Rendering (K Rendering Services) is a rendering contractor in ${B.town}, England, with ${B.years} years' experience. Services: house rendering in silicone and sand and cement render; rendering over pebbledash and pebbledash removal; extension rendering and render repairs; external wall insulation and loft insulation; exterior masonry painting; decking, fencing, slabbing and patios, and carpentry. Free survey and fixed written quote. Phone ${B.phone}, email ${B.email}.
 
 ## Services
 ${PAGES.map((p) => `- ${p.h1}: ${p.lede} ${SITE}/${p.slug}/`).join("\n")}
